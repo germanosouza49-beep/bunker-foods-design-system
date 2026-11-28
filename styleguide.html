@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunker Foods · Design System · Style Guide</title>
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components.css">
+
+  <style>
+    /* Style guide specific styles (not part of DS) */
+    .sg-header {
+      background: var(--bg-dark);
+      color: var(--text-inverse);
+      padding: var(--s-7) var(--gutter);
+    }
+    .sg-header h1 {
+      color: var(--text-inverse);
+      font-size: var(--fs-2xl);
+      margin-bottom: var(--s-2);
+    }
+    .sg-header p { color: rgba(250, 246, 240, 0.6); max-width: 60ch; }
+
+    .sg-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: var(--s-3) var(--gutter);
+      display: flex;
+      gap: var(--s-4);
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .sg-nav a { color: var(--text-mid); padding: 6px 10px; border-radius: 4px; }
+    .sg-nav a:hover { background: var(--bg-soft); color: var(--primary); }
+
+    .sg-section {
+      padding: var(--s-9) var(--gutter);
+      border-bottom: 1px solid var(--border);
+      max-width: var(--max-w);
+      margin-inline: auto;
+    }
+    .sg-section__title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--primary);
+      margin-bottom: var(--s-2);
+    }
+    .sg-section__title::before { content: '// '; }
+    .sg-section h2 {
+      font-size: var(--fs-2xl);
+      margin-bottom: var(--s-3);
+    }
+    .sg-section__desc { color: var(--text-mid); margin-bottom: var(--s-6); max-width: 60ch; }
+
+    .sg-grid { display: grid; gap: var(--s-4); }
+    .sg-grid--palette { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+    .sg-grid--type { grid-template-columns: 1fr; }
+
+    .sg-swatch {
+      padding: var(--s-4);
+      border-radius: var(--r-md);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 11px;
+    }
+    .sg-swatch__chip {
+      height: 80px;
+      border-radius: var(--r-sm);
+      margin-bottom: var(--s-3);
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .sg-swatch__name { font-weight: var(--fw-bold); color: var(--text); }
+    .sg-swatch__hex { color: var(--text-mid); }
+    .sg-swatch__alias { color: var(--primary); font-size: 10px; margin-top: 2px; }
+
+    .sg-type-row {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: var(--s-6);
+      padding: var(--s-4) 0;
+      align-items: baseline;
+      border-bottom: 1px dashed var(--border);
+    }
+    .sg-type-row code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--primary);
+      padding-top: 12px;
+    }
+
+    .sg-demo {
+      padding: var(--s-6);
+      background: var(--bg-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--r-lg);
+      margin-block: var(--s-4);
+    }
+    .sg-demo--dark { background: var(--bg-dark); border-color: rgba(242,107,31,0.3); }
+
+    .sg-flex-row {
+      display: flex;
+      gap: var(--s-4);
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .sg-class-label {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      background: var(--bg-dark);
+      color: var(--primary);
+      border-radius: 3px;
+      margin-bottom: var(--s-3);
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="sg-header">
+  <h1>Bunker Foods · Design System</h1>
+  <p>Style guide visual · v1.0.0 · Fonte única da verdade pra paleta, tipografia e componentes das landings Bunker Foods.</p>
+</header>
+
+<nav class="sg-nav">
+  <a href="#palette">paleta</a>
+  <a href="#type">tipografia</a>
+  <a href="#buttons">botões</a>
+  <a href="#topbar">topbar</a>
+  <a href="#section">seção / eyebrow</a>
+  <a href="#stat-block">stat block</a>
+  <a href="#pillar">pilares</a>
+  <a href="#benefits">benefícios</a>
+  <a href="#case">cases</a>
+  <a href="#pain">pain list</a>
+  <a href="#diagnostic">diagnóstico</a>
+  <a href="#faq">faq</a>
+  <a href="#cta-final">cta final</a>
+</nav>
+
+<!-- ==================== PALETA ==================== -->
+<section class="sg-section" id="palette">
+  <div class="sg-section__title">paleta</div>
+  <h2>Cores da marca</h2>
+  <p class="sg-section__desc">Extraídas direto da logo Bunker Foods. Usar sempre os tokens semânticos (<code>--primary</code>, <code>--text</code>) em vez dos raw (<code>--c-orange</code>) quando possível.</p>
+
+  <div class="sg-grid sg-grid--palette">
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#FAF6F0"></div><div class="sg-swatch__name">Cream</div><div class="sg-swatch__hex">#FAF6F0</div><div class="sg-swatch__alias">--c-cream · --bg</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#F5EFE6"></div><div class="sg-swatch__name">Cream Soft</div><div class="sg-swatch__hex">#F5EFE6</div><div class="sg-swatch__alias">--c-cream-soft · --bg-soft</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#3D1A0A"></div><div class="sg-swatch__name">Brown</div><div class="sg-swatch__hex">#3D1A0A</div><div class="sg-swatch__alias">--c-brown</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#2A1308"></div><div class="sg-swatch__name">Brown Deep</div><div class="sg-swatch__hex">#2A1308</div><div class="sg-swatch__alias">--c-brown-deep · --bg-dark · --text</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#5C2A12"></div><div class="sg-swatch__name">Brown Mid</div><div class="sg-swatch__hex">#5C2A12</div><div class="sg-swatch__alias">--c-brown-mid · --text-mid</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#F26B1F"></div><div class="sg-swatch__name">Orange</div><div class="sg-swatch__hex">#F26B1F</div><div class="sg-swatch__alias">--c-orange · --primary</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#E55A0F"></div><div class="sg-swatch__name">Orange Deep</div><div class="sg-swatch__hex">#E55A0F</div><div class="sg-swatch__alias">--c-orange-deep · --primary-deep</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#E62E1A"></div><div class="sg-swatch__name">Red</div><div class="sg-swatch__hex">#E62E1A</div><div class="sg-swatch__alias">--c-red · --accent</div></div>
+    <div class="sg-swatch"><div class="sg-swatch__chip" style="background:#2D7A3E"></div><div class="sg-swatch__name">Success</div><div class="sg-swatch__hex">#2D7A3E</div><div class="sg-swatch__alias">--c-success</div></div>
+  </div>
+</section>
+
+<!-- ==================== TIPOGRAFIA ==================== -->
+<section class="sg-section" id="type">
+  <div class="sg-section__title">tipografia</div>
+  <h2>Escala tipográfica fluida</h2>
+  <p class="sg-section__desc">Três famílias obrigatórias: <strong>Bricolage Grotesque</strong> (display), <strong>DM Sans</strong> (body), <strong>JetBrains Mono</strong> (microcopy). Todas as escalas usam clamp() pra responsividade automática.</p>
+
+  <div class="sg-type-row">
+    <code>h1 / --fs-hero</code>
+    <h1 style="margin:0">Bricolage Grotesque 800</h1>
+  </div>
+  <div class="sg-type-row">
+    <code>h2 / --fs-3xl</code>
+    <h2 style="margin:0">Headline de seção grande</h2>
+  </div>
+  <div class="sg-type-row">
+    <code>h3 / --fs-2xl</code>
+    <h3 style="margin:0">Sub-headline ou title de bloco</h3>
+  </div>
+  <div class="sg-type-row">
+    <code>h4 / --fs-xl</code>
+    <h4 style="margin:0">Title de card ou item</h4>
+  </div>
+  <div class="sg-type-row">
+    <code>p / --fs-base</code>
+    <p style="margin:0; max-width: 60ch">DM Sans 400 · corpo padrão. Este parágrafo está no tamanho base, 1.6 de line-height, pronto pra texto longo, sub-headlines e explicações. Equivale à leitura confortável em qualquer tela.</p>
+  </div>
+  <div class="sg-type-row">
+    <code>--fs-md (grande)</code>
+    <p style="margin:0; font-size: var(--fs-md); max-width: 60ch">DM Sans em tamanho médio pra sub-headlines de hero ou leads de seção.</p>
+  </div>
+  <div class="sg-type-row">
+    <code>--fs-sm</code>
+    <p style="margin:0; font-size: var(--fs-sm)">DM Sans pequeno · legends, captions, notas de rodapé.</p>
+  </div>
+  <div class="sg-type-row">
+    <code>mono / --fs-xs</code>
+    <p style="margin:0; font-family: var(--font-mono); font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 0.1em">JETBRAINS MONO · labels técnicas, eyebrows, códigos</p>
+  </div>
+</section>
+
+<!-- ==================== BOTÕES ==================== -->
+<section class="sg-section" id="buttons">
+  <div class="sg-section__title">botões</div>
+  <h2>Buttons &amp; CTAs</h2>
+  <p class="sg-section__desc">Três variantes: primary (laranja, ação principal), dark (marrom, CTA secundário), secondary (ghost mono, ação terciária).</p>
+
+  <div class="sg-demo">
+    <div class="sg-flex-row">
+      <button class="btn btn--primary">
+        Quero aplicar para o programa
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn btn--dark">Aplicar agora</button>
+      <button class="btn btn--secondary">[ Ver método ]</button>
+    </div>
+  </div>
+
+  <p class="sg-section__desc" style="font-size: var(--fs-sm); margin-top: var(--s-4)">
+    Classes: <code>.btn .btn--primary</code> · <code>.btn .btn--dark</code> · <code>.btn .btn--secondary</code>
+  </p>
+</section>
+
+<!-- ==================== TOPBAR ==================== -->
+<section class="sg-section" id="topbar">
+  <div class="sg-section__title">topbar sticky</div>
+  <h2>Barra de qualificação fixa</h2>
+  <p class="sg-section__desc">Duas linhas: principal (Bricolage bold com destaque em laranja) e sub (mono com pulse dot). Fica sticky no topo, criando sensação de urgência sem ser intrusiva.</p>
+
+  <div class="sg-demo" style="padding: 0;">
+    <div class="topbar" style="position: static">
+      <div class="topbar__main">
+        Diagnóstico para restaurantes com <strong>venda no salão e delivery</strong>
+      </div>
+      <div class="topbar__sub">
+        <span class="pulse">Vagas limitadas para o diagnóstico desta semana</span>
+        <span class="sep">·</span>
+        <span>Programa de Aceleração · Método Ecossistema</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SECTION / EYEBROW ==================== -->
+<section class="sg-section" id="section">
+  <div class="sg-section__title">section pattern</div>
+  <h2>Anatomia de uma seção</h2>
+  <p class="sg-section__desc">Toda seção segue o padrão eyebrow → title → sub → conteúdo. O eyebrow em mono com prefixo <code>//</code> é o DNA visual da marca.</p>
+
+  <div class="sg-demo">
+    <div class="section__head">
+      <span class="section__eyebrow">os 3 pilares do ecossistema</span>
+      <h2 class="section__title">3 canais rodando juntos, todo dia</h2>
+      <p class="section__sub">O Método Ecossistema não aposta em um canal só. A gente monta os 3 pilares e faz eles trabalharem integrados, um alimentando o outro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== STAT BLOCK ==================== -->
+<section class="sg-section" id="stat-block">
+  <div class="sg-section__title">stat block</div>
+  <h2>Bloco de métricas "terminal"</h2>
+  <p class="sg-section__desc">Grid com borders compartilhadas, keys em mono prefixadas por <code>// key_01</code>, valor em Bricolage black e label. Usar no hero ou em provas sociais.</p>
+
+  <div class="sg-demo">
+    <div class="stat-block">
+      <div class="stat-block__cell">
+        <div class="stat-block__key">exemplo_01</div>
+        <div class="stat-block__value">+20%</div>
+        <div class="stat-block__label">Pedidos · dado ilustrativo</div>
+      </div>
+      <div class="stat-block__cell">
+        <div class="stat-block__key">exemplo_02</div>
+        <div class="stat-block__value">1,2×</div>
+        <div class="stat-block__label">Variação · dado ilustrativo</div>
+      </div>
+      <div class="stat-block__cell">
+        <div class="stat-block__key">scale</div>
+        <div class="stat-block__value">120</div>
+        <div class="stat-block__label">Pedidos no período · dado ilustrativo</div>
+      </div>
+      <div class="stat-block__cell">
+        <div class="stat-block__key">portfolio</div>
+        <div class="stat-block__value">4</div>
+        <div class="stat-block__label">Unidades · dado ilustrativo</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PILARES ==================== -->
+<section class="sg-section" id="pillar">
+  <div class="sg-section__title">pillars</div>
+  <h2>3 Pilares com connector</h2>
+  <p class="sg-section__desc">Grid 3 colunas pra seções escuras. Cada pilar tem badge mono, ícone SVG, título, sub mono em laranja e texto. O connector dashed abaixo explica a sinergia entre pilares.</p>
+
+  <div class="sg-demo sg-demo--dark">
+    <div class="pillars__grid">
+      <article class="pillar">
+        <div class="pillar__badge">// pilar 01</div>
+        <div class="pillar__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="36" height="30" rx="3"/><path d="M6 18h36M14 26h10M14 32h6"/></svg></div>
+        <h3 class="pillar__title">iFood Estratégico</h3>
+        <p class="pillar__sub">Venda mais dentro dele</p>
+        <p class="pillar__text">A gente não tira você do iFood. Faz você vender mais dentro dele com <strong>posicionamento otimizado</strong>.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar__badge">// pilar 02</div>
+        <div class="pillar__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4C15 4 8 11 8 20c0 10 16 24 16 24s16-14 16-24c0-9-7-16-16-16z"/><circle cx="24" cy="20" r="5"/></svg></div>
+        <h3 class="pillar__title">Salão Cheio</h3>
+        <p class="pillar__sub">Tráfego pago hiperlocal</p>
+        <p class="pillar__text">Campanhas com <strong>segmentação geográfica por raio</strong>, focadas em quem está perto do seu restaurante.</p>
+      </article>
+      <article class="pillar">
+        <div class="pillar__badge">// pilar 03</div>
+        <div class="pillar__icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h36v24H6z"/><path d="M6 14l18 14 18-14"/></svg></div>
+        <h3 class="pillar__title">Canal Próprio</h3>
+        <p class="pillar__sub">Sem comissão, margem cheia</p>
+        <p class="pillar__text">WhatsApp e site gerando <strong>pedido direto, sem comissão</strong> e com margem cheia.</p>
+      </article>
+    </div>
+    <div class="pillars__connector">
+      <strong>Quando os 3 canais rodam juntos, um alimenta o outro.</strong>
+      O cliente que chegou pelo iFood volta pelo WhatsApp na semana seguinte. Isso é <em>ecossistema</em>.
+    </div>
+  </div>
+</section>
+
+<!-- ==================== BENEFITS ==================== -->
+<section class="sg-section" id="benefits">
+  <div class="sg-section__title">benefits strip</div>
+  <h2>Cinta de benefícios</h2>
+  <p class="sg-section__desc">Grid de 3 (ou 2 no mobile) com border compartilhada. Cada item tem número mono + título Bricolage + descrição DM Sans.</p>
+
+  <div class="sg-demo sg-demo--dark">
+    <ul class="benefits">
+      <li class="benefit"><span class="benefit__num">01</span><div><strong>Previsibilidade mês a mês</strong><span>Você sabe quanto vai vender antes do mês acabar</span></div></li>
+      <li class="benefit"><span class="benefit__num">02</span><div><strong>Margem recuperada</strong><span>Estratégia pra vender mais sem viver de cupom</span></div></li>
+      <li class="benefit"><span class="benefit__num">03</span><div><strong>3 canais integrados</strong><span>iFood, salão e canal próprio juntos</span></div></li>
+      <li class="benefit"><span class="benefit__num">04</span><div><strong>Relatórios semanais</strong><span>Reuniões mensais de acompanhamento</span></div></li>
+      <li class="benefit"><span class="benefit__num">05</span><div><strong>Dashboards transparentes</strong><span>Você vê gasto, retorno, ticket, frequência</span></div></li>
+      <li class="benefit"><span class="benefit__num">06</span><div><strong>Tempo liberado</strong><span>A gente executa, você cuida do restaurante</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ==================== CASES ==================== -->
+<section class="sg-section" id="case">
+  <div class="sg-section__title">case cards</div>
+  <h2>Cards de case</h2>
+  <p class="sg-section__desc">Card com badge absolute no canto superior direito, key mono, valor gigante e label. Grid 4 colunas no desktop, 2 no tablet, 1 no mobile.</p>
+
+  <div class="sg-demo">
+    <div class="cases__grid">
+      <article class="case-card">
+        <div class="case-card__badge">+20%</div>
+        <div class="case-card__key">// exemplo_01</div>
+        <div class="case-card__value">120</div>
+        <div class="case-card__label">Pedidos / mês</div>
+        <p class="case-card__text">Exemplo ilustrativo de variação de 100 para 120 pedidos.</p>
+      </article>
+      <article class="case-card">
+        <div class="case-card__badge">2 períodos</div>
+        <div class="case-card__key">// exemplo_02</div>
+        <div class="case-card__value">1,2×</div>
+        <div class="case-card__label">Faturamento</div>
+        <p class="case-card__text">Exemplo ilustrativo de comparação entre dois períodos.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAIN LIST ==================== -->
+<section class="sg-section" id="pain">
+  <div class="sg-section__title">pain list</div>
+  <h2>Lista de pain points</h2>
+  <p class="sg-section__desc">Lista numerada com números gigantes em laranja. Hover translada pra direita. Use pra enumerar sintomas/dores do público.</p>
+
+  <div class="sg-demo">
+    <ol class="pain__list" style="max-width: none">
+      <li class="pain__item">
+        <div class="pain__num">01</div>
+        <div class="pain__body">
+          <h3 class="pain__title">Você depende do iFood e a comissão come sua margem</h3>
+          <p class="pain__text">Vende bastante no iFood, mas quando olha o lucro no fim do mês, sumiu.</p>
+        </div>
+      </li>
+      <li class="pain__item">
+        <div class="pain__num">02</div>
+        <div class="pain__body">
+          <h3 class="pain__title">Tenta vender no WhatsApp e Instagram e não sai pedido</h3>
+          <p class="pain__text">Manda promoção, posta, impulsiona. Olha o painel e não saiu nada por esses canais.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== DIAGNOSTIC STEPS ==================== -->
+<section class="sg-section" id="diagnostic">
+  <div class="sg-section__title">diagnostic steps</div>
+  <h2>Passos do diagnóstico</h2>
+  <p class="sg-section__desc">Grid 3 colunas com números em círculos absolute no topo, ícones SVG, título e texto curto. Linha tracejada conecta os passos no desktop.</p>
+
+  <div class="sg-demo">
+    <ol class="diagnostic__steps">
+      <li class="diagnostic__step">
+        <div class="diagnostic__step-num">01</div>
+        <div class="diagnostic__step-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="22" r="14"/><path d="m32 32 10 10"/></svg></div>
+        <h4>Diagnóstico do iFood</h4>
+        <p>O que está travando sua visibilidade orgânica e onde a margem está sendo queimada.</p>
+      </li>
+      <li class="diagnostic__step">
+        <div class="diagnostic__step-num">02</div>
+        <div class="diagnostic__step-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 38V12M14 38V20M22 38V8M30 38V16M38 38V24"/><path d="M6 38h36"/></svg></div>
+        <h4>Análise dos 3 canais</h4>
+        <p>Quais pilares do ecossistema já estão ativos, quais estão travados, quanto dá pra escalar.</p>
+      </li>
+      <li class="diagnostic__step">
+        <div class="diagnostic__step-num">03</div>
+        <div class="diagnostic__step-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8v32M14 8l8 8M14 8l-8 8"/><path d="M34 40V8M34 40l8-8M34 40l-8-8"/></svg></div>
+        <h4>Plano de ação</h4>
+        <p>As 3 alavancas prioritárias pra começar a vender com previsibilidade.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="sg-section" id="faq">
+  <div class="sg-section__title">faq accordion</div>
+  <h2>FAQ accordion</h2>
+  <p class="sg-section__desc">Usa <code>&lt;details&gt;</code> nativo, sem JS. Chevron rotaciona ao abrir, borda fica laranja.</p>
+
+  <div class="sg-demo">
+    <div class="faq__list" style="max-width: none">
+      <details class="faq__item">
+        <summary>
+          <span>Quanto tempo dura o programa?</span>
+          <svg class="faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p>O cronograma é apresentado na proposta de cada projeto.</p>
+      </details>
+      <details class="faq__item" open>
+        <summary>
+          <span>Qual o investimento do programa?</span>
+          <svg class="faq__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p>O investimento é definido após o diagnóstico de cada restaurante.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CTA FINAL ==================== -->
+<section class="sg-section" id="cta-final">
+  <div class="sg-section__title">cta final</div>
+  <h2>CTA final com radial glow</h2>
+  <p class="sg-section__desc">Seção dark com radial gradient laranja no topo. Título com cursor <code>_</code> piscante, sub, badge "sem promessa mágica" dashed, botão primary.</p>
+
+  <div class="cta-final section section--dark" style="padding: var(--s-9) var(--s-6); border-radius: var(--r-lg); margin-block: var(--s-4)">
+    <div class="container">
+      <div class="cta-final__wrap">
+        <span class="section__eyebrow">última chamada</span>
+        <h2 class="cta-final__title">
+          Seu restaurante pode vender todo dia, nos 3 canais, <span class="accent">com margem cheia.</span>
+        </h2>
+        <p class="cta-final__sub">
+          Conheça as etapas do diagnóstico para restaurantes.
+        </p>
+        <div class="cta-final__reinforce">
+          Acompanhe os indicadores de cada canal de venda.
+        </div>
+        <a href="#" class="btn btn--primary">
+          Quero aplicar para o programa
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding: var(--s-6) var(--gutter); text-align: center; font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; color: var(--text-mid); border-top: 1px solid var(--border)">
+  Bunker Foods · Design System · v1.0.0 · Mantido pelo time Bunker Foods
+</footer>
+
+</body>
+</html>
