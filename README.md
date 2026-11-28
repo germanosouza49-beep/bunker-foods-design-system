@@ -1,6 +1,6 @@
 # Bunker Food · Design system
 
-O pacote **v2.0.0** implementa o **DS v3 do Figma** para a frente de restaurantes. A entrada para páginas, relatórios e painéis é `food.css`. Abra o [guia visual](styleguide.html) para ver as aplicações, baixar os vetores e escolher uma das 12 ilustrações.
+O pacote **v2.1.0** implementa o **DS v3 do Figma** para a frente de restaurantes. A entrada para páginas, relatórios e painéis é `food.css`. Abra o [guia visual](styleguide.html) para ver as aplicações, baixar os vetores e escolher uma das 12 ilustrações.
 
 ## Instalação
 
@@ -8,7 +8,7 @@ Clone o repositório por HTTPS. Execute o instalador a partir da cópia local e 
 
 ```sh
 git clone https://github.com/germanosouza49-beep/bunker-foods-design-system.git
-bash bunker-foods-design-system/sync.sh v2.0.0 ./meu-projeto
+bash bunker-foods-design-system/sync.sh v2.1.0 ./meu-projeto
 ```
 
 ```html
@@ -24,7 +24,7 @@ O instalador leva o CSS, as fontes locais com as licenças, os logos e as ilustr
 - **Tipografia.** Space Grotesk Light para títulos e números, Poppins para texto e Archivo para rótulos. As 23 classes de [tipografia](css/tipografia.css) preservam os tamanhos do formato original. Os tamanhos fluidos do CSS principal são adaptações para navegador.
 - **Logo.** Principal sobre creme ou pêssego, mono marrom sobre laranja, negativo sobre foto escura. O manual fornece também mono branco e ícone. As cores internas dos vetores são próprias do logo.
 - **Elementos.** Os 12 PNGs têm transparência e vêm da página ELEMENTOS. Use até uma ilustração em card único e até duas por carrossel. Posicione o objeto fora da área de leitura do título. Os planos chapados têm degradê e granulado fino.
-- **Vidro.** Um ou dois controles sobre ilustração ou foto. A classe `.vidro` aproxima o efeito na web. O destaque proeminente leva laranja. Em foto de fundo, a variante `.sobre-foto` usa texto claro e escurece o vidro.
+- **Vidro.** Um ou dois controles sobre ilustração ou foto. Clear (`.vidro`) é o padrão para pílulas e cartões de dados. Regular (`.vidro.vidro--regular`) aumenta a opacidade para texto corrido longo. Proeminente (`.vidro.vidro--proeminente`) destaca uma única ação em laranja. O [guia visual](styleguide.html#vidro) demonstra as três aproximações em CSS. Nas artes do Figma, use instâncias da página LIQUID GLASS · BASE APPLE. Em foto de fundo, a variante `.sobre-foto` usa texto claro e escurece o vidro.
 - **Formatos.** Feed 1080 × 1350 px com margem de 100 px. Story 1080 × 1920 px com 220 px de segurança no topo e 420 na base. Slide 1920 × 1080 px com conteúdo entre y = 170 e 900 e rodapé abaixo. Os modelos de social e comercial continuam editáveis no Figma.
 
 ## Fontes de produção

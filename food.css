@@ -39,10 +39,12 @@ a { color: inherit; text-underline-offset: .18em; }
 .lista li { padding: .75rem 0; border-bottom: 1px solid var(--kraft); }
 .lista li::marker { font-family: var(--meta); }
 .vidro { border-radius: 23px; background: rgb(249 245 240 / 82%); color: var(--marca-marrom); border: 1px solid rgb(255 255 255 / 75%); }
+.vidro--regular { background: rgb(249 245 240 / 96%); }
 .vidro--proeminente { background: var(--marca-laranja); }
 .sobre-foto { color: var(--marca-branco); }
 .sobre-foto .vidro { color: var(--marca-branco); background: rgb(45 24 16 / 83%); }
-@supports (backdrop-filter: blur(6px)) {
-  .vidro { backdrop-filter: blur(6px); background: rgb(249 245 240 / 66%); }
+@supports (backdrop-filter: blur(6px)) or (-webkit-backdrop-filter: blur(6px)) {
+  .vidro { -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgb(249 245 240 / 66%); }
+  .vidro--regular { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); background: rgb(249 245 240 / 90%); }
   .vidro--proeminente { background: rgb(237 125 45 / 88%); }
 }

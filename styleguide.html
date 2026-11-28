@@ -29,6 +29,9 @@
     .galeria { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .galeria a { display:block; font:400 .95rem var(--meta); }
     .galeria img { width:100%; height:9.5rem; object-fit:contain; padding:1rem; margin-bottom:.5rem; }
+    .palco-vidro { background: var(--laranja-100) url("elementos/caixa-burger.png") no-repeat 65% center / auto 94%; min-height:18rem; display:grid; align-items:end; padding:clamp(1rem,3vw,2rem); margin-top:1rem; }
+    .palco-vidro .vidro { padding:1rem 1.4rem; width:fit-content; max-width:min(100%,25rem); }
+    .escolha-vidro { font:inherit; color:inherit; margin-inline-start:.5rem; }
     @media(max-width:680px) {
       .capa { grid-template-columns:1fr; }
       .capa img { width:60%; }
@@ -61,6 +64,17 @@
     <div><span class="meta">Archivo · rótulo</span><h3>Space Grotesk <mark class="tarja">Light</mark></h3><p>Poppins para o texto de leitura.</p></div>
     <div class="indicador"><span class="meta">Pedidos no período</span><strong class="numero">120</strong><span class="apoio">Dado ilustrativo</span></div>
   </div></section>
+  <section class="wrap bloco" id="vidro">
+    <h2>Liquid Glass</h2>
+    <label>Variante <select class="escolha-vidro" id="variante-vidro">
+      <option value="clear">Clear</option><option value="regular">Regular</option><option value="proeminente">Proeminente</option>
+    </select></label>
+    <div class="palco-vidro" aria-live="polite">
+      <span class="vidro" data-variante="clear">Em preparo</span>
+      <p class="vidro vidro--regular" data-variante="regular" hidden>A cozinha recebeu o pedido. Quando a embalagem estiver pronta, a equipe vai chamá-lo para a retirada no balcão.</p>
+      <a class="vidro vidro--proeminente" data-variante="proeminente" href="#elementos" hidden>Escolher ilustração</a>
+    </div>
+  </section>
   <section id="elementos" class="fundo-pessego"><div class="wrap bloco"><h2>Ilustrações em PNG</h2><div class="galeria"><figure><a download href="elementos/mochila-delivery.png"><img loading="lazy" src="elementos/mochila-delivery.png" alt=""><span>Mochila de entrega</span></a></figure>
 <figure><a download href="elementos/caixa-burger.png"><img loading="lazy" src="elementos/caixa-burger.png" alt=""><span>Caixa de burger</span></a></figure>
 <figure><a download href="elementos/celular-pedido.png"><img loading="lazy" src="elementos/celular-pedido.png" alt=""><span>Celular com pedido</span></a></figure>
@@ -74,5 +88,15 @@
 <figure><a download href="elementos/selo-estrelas.png"><img loading="lazy" src="elementos/selo-estrelas.png" alt=""><span>Selo de estrelas</span></a></figure>
 <figure><a download href="elementos/cloche.png"><img loading="lazy" src="elementos/cloche.png" alt=""><span>Cloche</span></a></figure></div></div></section>
 </main>
-<footer><div class="wrap"><img src="marca/principal.svg" width="110" alt="Bunker Food"><span class="meta">Design system · v2.0.0</span></div></footer>
+<footer><div class="wrap"><img src="marca/principal.svg" width="110" alt="Bunker Food"><span class="meta">Design system · v2.1.0</span></div></footer>
+<script>
+  const seletor = document.getElementById('variante-vidro');
+  function mostrarVidro() {
+    for (const exemplo of document.querySelectorAll('[data-variante]')) {
+      exemplo.hidden = exemplo.dataset.variante !== seletor.value;
+    }
+  }
+  seletor.addEventListener('change', mostrarVidro);
+  mostrarVidro();
+</script>
 </body></html>

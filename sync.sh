@@ -2,7 +2,7 @@
 # Instala uma versão do design system em um projeto estático.
 set -euo pipefail
 
-ref=${1:-v2.0.0}
+ref=${1:-v2.1.0}
 dest=${2:-.}
 script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 repo=https://github.com/germanosouza49-beep/bunker-foods-design-system.git
