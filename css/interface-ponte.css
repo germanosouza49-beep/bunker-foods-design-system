@@ -1,0 +1,84 @@
+/* Bunker Food · ponte de interface
+   Traduz as cores da Food (css/variaveis.css) para as variáveis semânticas que os componentes de
+   painel e site (css/interface.css e css/site.css) consomem. São os mesmos nomes do design system
+   da Bunker, para que a marcação dos componentes seja igual nas duas marcas.
+   Contrastes medidos (WCAG 2.1) estão no README, seção Interface.
+   Atenção: em food.css, --meta é a FONTE Archivo. A cor de rótulo de seção aqui é --texto-meta. */
+
+:root {
+  /* Fontes com fallback, nos nomes que os componentes usam */
+  --fonte-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --fonte-corpo: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  --fonte-meta: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Laranja em canais RGB, para transparências: rgb(var(--laranja-500-rgb) / 0.12) */
+  --laranja-500-rgb: 237 125 45;
+  --marrom-rgb: 45 24 16;
+
+  /* Estados (adaptação, fora do Figma). Passam 4,5:1 sobre creme, pêssego, branco e sobre o
+     próprio fundo a 12% usado no status e no alerta. Sempre com ícone ou texto, nunca só a cor. */
+  --estado-positivo: #26663A;
+  --estado-atencao: #6E5600;
+  --estado-negativo: #A3262A;
+
+  /* Medidas de tela */
+  --fio-espessura: 1px;
+  --fio-chave: 2px;
+  --texto-minimo: 12px;
+}
+
+/* Contexto padrão (creme) e pêssego: os mesmos papéis. */
+:root, .fundo-creme, .fundo-pessego {
+  --texto-apoio: var(--marca-terra);        /* #6B5B4F: rótulo, descrição, itens inativos */
+  --texto-secundario: var(--marca-terra);   /* #6B5B4F: placeholder, ajuda, fonte do dado */
+  --texto-meta: var(--marca-terra);         /* rótulo de seção em caixa alta */
+  --linha: var(--kraft);                    /* #C9B59E: fios e divisórias (decorativo) */
+  --contorno-neutro: var(--marca-terra);    /* borda de campo e caixa: 3:1 ou mais sobre o fundo */
+  --superficie: var(--marca-branco);        /* campo, menu, modal, painel lateral, aviso */
+  --destaque: var(--marca-laranja);         /* botão, tarja, seleção, fio-chave */
+  --destaque-forte: var(--laranja-700);     /* #C9621B: indicador fino que precisa de 3:1 (aba, barra, linha de gráfico) */
+  --destaque-hover: var(--laranja-200);     /* #F4A565: hover do botão principal */
+  --destaque-pressionado: var(--laranja-100);
+  --destaque-rgb: var(--laranja-500-rgb);
+  --destaque-texto: var(--laranja-800);     /* #8B4310 tijolo: texto pequeno "colorido" e links */
+  --sobre-destaque: var(--marca-marrom);    /* texto sobre laranja é marrom, nunca branco */
+  --borda-selecao: var(--marca-marrom);     /* contorno do controle marcado (caixa, chave, segmento) */
+  --grafico-serie: var(--laranja-700);
+  --grafico-contexto: var(--kraft);
+  --grafico-grade: var(--linha);
+  --grafico-area: rgb(var(--laranja-500-rgb) / 0.14);
+  --grafico-trilho: rgb(201 181 158 / 0.45);
+  --avatar-fundo: var(--laranja-200);
+  --avatar-texto: var(--marca-marrom);
+  --ui-hover: rgb(var(--marrom-rgb) / 0.06);
+  --ui-anel: 0 0 0 3px rgb(var(--laranja-500-rgb) / 0.45);
+  --ui-sombra: 0 12px 32px rgb(var(--marrom-rgb) / 0.16);
+  --ui-veu: rgb(var(--marrom-rgb) / 0.55);  /* fundo atrás do modal e do painel lateral */
+}
+
+/* No fundo laranja, o destaque vira creme (como a tarja) e o texto de apoio vira marrom. */
+.fundo-laranja {
+  --texto-apoio: var(--marca-marrom);
+  --texto-secundario: var(--marca-marrom);
+  --texto-meta: var(--marca-marrom);
+  --linha: rgb(var(--marrom-rgb) / 0.3);
+  --contorno-neutro: var(--marca-marrom);
+  --destaque: var(--marca-creme);
+  --destaque-forte: var(--marca-marrom);
+  --destaque-hover: var(--marca-branco);
+  --destaque-pressionado: var(--laranja-100);
+  --destaque-rgb: 249 245 240;
+  --destaque-texto: var(--marca-marrom);
+  --grafico-serie: var(--marca-marrom);
+  --grafico-area: rgb(var(--marrom-rgb) / 0.12);
+  --grafico-trilho: rgb(var(--marrom-rgb) / 0.18);
+  --avatar-fundo: var(--marca-creme);
+  --ui-anel: 0 0 0 3px rgb(var(--marrom-rgb) / 0.45);
+}
+
+/* Cantos: a Food é arredondada. Pílula em botão, busca, status, segmentado, chave e avatar;
+   cantos suaves em campo, menu, cartão e modal. */
+:root {
+  --raio-campo: 12px;
+  --raio-cartao: 16px;
+}

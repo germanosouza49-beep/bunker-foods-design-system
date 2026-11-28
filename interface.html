@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunker Food · Interface</title>
+  <link rel="stylesheet" href="food.css">
+  <style>
+    .wrap { width: min(75rem, 100%); padding-inline: clamp(1.25rem, 6vw, 6rem); margin-inline: auto; }
+    header .wrap, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; flex-wrap: wrap; padding-block: 1.5rem; }
+    nav.secoes { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; }
+    nav.secoes a { font: 400 .95rem var(--meta); }
+    .capa { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: 1rem; padding-block: clamp(2.8rem, 7vw, 5.5rem); }
+    .capa img { width: min(100%, 22rem); justify-self: end; }
+    .capa h1 { margin-bottom: 1.25rem; font-size: clamp(3rem, 6.4vw, 6rem); line-height: 1.08; }
+    .capa p { max-width: 40rem; }
+    .capa .botao { margin-top: 1.5rem; }
+    .bloco { padding-block: clamp(3rem, 6vw, 5.5rem); }
+    .bloco > h2 { margin-bottom: .75rem; }
+    .bloco > .apoio { margin-bottom: 2rem; max-width: 46rem; }
+    .guia-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 32px 40px; }
+    .guia-linha { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    .guia-nome { font: 400 12px/1.3 var(--fonte-meta); letter-spacing: .06em; text-transform: uppercase; color: var(--texto-meta); margin: 28px 0 12px; }
+    .guia-nome:first-child { margin-top: 0; }
+    .guia-cartao { padding: 24px; border: 1px solid var(--linha); border-radius: var(--raio-cartao); background: var(--superficie); }
+    .guia-icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 8px; }
+    .guia-icones figure { display: grid; justify-items: start; gap: 8px; padding: 12px; border: 1px solid var(--linha); border-radius: var(--raio-campo); background: var(--superficie); font: 400 12px/1.3 var(--fonte-meta); color: var(--texto-apoio); overflow-wrap: anywhere; }
+    .guia-icones .icone { color: var(--texto); }
+    .grafico__area { position: relative; }
+    .grafico__eixo { display: flex; justify-content: space-between; margin-top: 8px; font: 400 12px/1 var(--fonte-meta); color: var(--texto-secundario); }
+    .grafico__meta-rotulo { position: absolute; right: 0; top: calc(40% - 22px); font: 400 12px/1 var(--fonte-meta); color: var(--texto-apoio); background: var(--superficie); padding: 2px 0 2px 6px; }
+    @media (max-width: 680px) {
+      .capa { grid-template-columns: 1fr; }
+      .capa img { width: 55%; justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+<header class="fundo-laranja"><div class="wrap"><a href="styleguide.html"><img src="marca/mono-marrom.svg" width="126" alt="Bunker Food, voltar ao guia visual"></a>
+  <nav class="secoes" aria-label="Seções"><a href="#botoes">Botões</a><a href="#formularios">Formulários</a><a href="#navegacao">Navegação</a><a href="#dados">Dados</a><a href="#retorno">Retorno</a><a href="#icones">Ícones</a></nav>
+</div></header>
+
+<main>
+  <section class="fundo-laranja"><div class="wrap capa">
+    <div>
+      <p class="secao">Componentes de painel e site · adaptação de 28/11/2026</p>
+      <h1>Interface <mark class="tarja">para painéis</mark></h1>
+      <p>Os mesmos componentes de painel e de site do design system da Bunker, na identidade da Food: KV claro, laranja como destaque com texto marrom, botões em pílula e superfícies brancas sobre creme. A especificação está no README, na seção Interface.</p>
+      <div class="guia-linha" style="margin-top: 1.5rem">
+        <a class="botao botao--g" href="modelos/app/index.html">Modelo de painel</a>
+        <a class="botao botao--g botao--contorno" href="modelos/site/index.html">Modelo de site</a>
+      </div>
+    </div>
+    <img src="elementos/impressora-comanda.png" alt="Impressora de comanda ilustrada em laranja e marrom">
+  </div></section>
+
+  <section id="botoes" class="wrap bloco">
+    <h2>Botões</h2>
+    <p class="apoio">Pílula com borda marrom, como no guia da Food. O principal é laranja com texto marrom; no fundo laranja, vira creme.</p>
+    <p class="guia-nome">Variantes</p>
+    <div class="guia-linha">
+      <button class="botao botao--m" type="button">Principal</button>
+      <button class="botao botao--m botao--contorno" type="button">Contorno</button>
+      <button class="botao botao--m botao--texto" type="button">Texto</button>
+      <button class="botao botao--m botao--perigo" type="button">Perigo</button>
+      <button class="botao botao--m" type="button" disabled>Desabilitado</button>
+      <button class="botao botao--m" type="button" aria-busy="true">Salvando</button>
+    </div>
+    <p class="guia-nome">Tamanhos e ícones</p>
+    <div class="guia-linha">
+      <button class="botao botao--g" type="button"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg>Grande 48</button>
+      <button class="botao botao--m" type="button"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg>Médio 40</button>
+      <button class="botao botao--p botao--contorno" type="button"><svg class="icone" aria-hidden="true"><use href="#i-download"/></svg>Pequeno 32</button>
+      <button class="botao-icone botao-icone--primario" type="button" aria-label="Adicionar"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg></button>
+      <button class="botao-icone botao-icone--contorno" type="button" aria-label="Editar"><svg class="icone" aria-hidden="true"><use href="#i-editar"/></svg></button>
+      <button class="botao-icone" type="button" aria-label="Mais opções"><svg class="icone" aria-hidden="true"><use href="#i-mais-opcoes"/></svg></button>
+    </div>
+  </section>
+
+  <section id="formularios" class="fundo-pessego"><div class="wrap bloco">
+    <h2>Formulários</h2>
+    <p class="apoio">Rótulo sempre visível, campo branco com borda terra e erro com ícone e texto.</p>
+    <div class="guia-grade">
+      <div class="formulario">
+        <div class="campo"><label class="campo__rotulo" for="g-1">Campo de texto</label><input class="entrada" id="g-1" placeholder="Ex.: Combo do almoço" aria-describedby="g-1a"><p class="campo__ajuda" id="g-1a">Aparece só no painel.</p></div>
+        <div class="campo"><label class="campo__rotulo" for="g-2">Com erro</label><input class="entrada" id="g-2" value="R$ 0" aria-invalid="true" aria-describedby="g-2e"><p class="campo__erro" id="g-2e">Informe um valor de pelo menos R$ 1.</p></div>
+        <div class="campo"><label class="campo__rotulo" for="g-3">Desabilitado</label><input class="entrada" id="g-3" value="Não editável" disabled></div>
+      </div>
+      <div class="formulario">
+        <div class="campo"><label class="campo__rotulo" for="g-4">Seleção</label><select class="entrada" id="g-4"><option>Delivery próprio</option><option>Aplicativo de entrega</option><option>Salão</option></select></div>
+        <div class="campo"><label class="campo__rotulo" for="g-5">Área de texto <span class="opcional">(opcional)</span></label><textarea class="entrada" id="g-5" placeholder="Observações para a cozinha"></textarea></div>
+        <label class="busca"><span class="visualmente-oculto">Buscar</span><svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg><input class="entrada" type="search" placeholder="Buscar item do cardápio"></label>
+      </div>
+      <div class="formulario">
+        <fieldset class="formulario__grupo"><legend>Caixa de marcação</legend>
+          <label class="marcacao"><input type="checkbox" checked><span>Marcada</span></label>
+          <label class="marcacao"><input type="checkbox" id="g-ind"><span>Indeterminada</span></label>
+          <label class="marcacao"><input type="checkbox"><span>Com descrição</span><span class="marcacao__descricao">Texto de apoio em Archivo Light.</span></label>
+          <label class="marcacao"><input type="checkbox" disabled><span>Desabilitada</span></label>
+        </fieldset>
+        <fieldset class="formulario__grupo"><legend>Opção única</legend>
+          <label class="marcacao"><input type="radio" name="g-r" checked><span>Entrega</span></label>
+          <label class="marcacao"><input type="radio" name="g-r"><span>Retirada no balcão</span></label>
+        </fieldset>
+        <fieldset class="formulario__grupo"><legend>Chave</legend>
+          <label class="alternador"><input type="checkbox" role="switch" checked>Loja aberta</label>
+          <label class="alternador"><input type="checkbox" role="switch">Aceitar agendamento</label>
+        </fieldset>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="navegacao" class="wrap bloco">
+    <h2>Navegação</h2>
+    <p class="apoio">A barra lateral e o topo estão no <a href="modelos/app/index.html">modelo de painel</a>.</p>
+    <div class="guia-grade">
+      <div>
+        <p class="guia-nome">Abas</p>
+        <div class="abas" role="tablist" aria-label="Exemplo de abas">
+          <button role="tab" id="g-a1" aria-controls="g-p1" aria-selected="true">Pedidos</button>
+          <button role="tab" id="g-a2" aria-controls="g-p2" aria-selected="false">Cardápio</button>
+          <button role="tab" id="g-a3" aria-controls="g-p3" aria-selected="false">Clientes</button>
+        </div>
+        <p role="tabpanel" id="g-p1" aria-labelledby="g-a1" class="apoio" style="padding-top: 12px; font-size: 14px">Painel de pedidos. Use as setas do teclado para trocar de aba.</p>
+        <p role="tabpanel" id="g-p2" aria-labelledby="g-a2" class="apoio" style="padding-top: 12px; font-size: 14px" hidden>Painel do cardápio.</p>
+        <p role="tabpanel" id="g-p3" aria-labelledby="g-a3" class="apoio" style="padding-top: 12px; font-size: 14px" hidden>Painel de clientes.</p>
+        <p class="guia-nome">Seletor segmentado</p>
+        <div class="segmentado" role="group" aria-label="Período"><button type="button" aria-pressed="false">7 dias</button><button type="button" aria-pressed="true">30 dias</button><button type="button" aria-pressed="false">Trimestre</button></div>
+      </div>
+      <div>
+        <p class="guia-nome">Trilha</p>
+        <nav class="trilha" aria-label="Você está em"><ol><li><a href="#">Visão geral</a></li><li><a href="#">Cardápio</a></li><li><span aria-current="page">Lanches</span></li></ol></nav>
+        <p class="guia-nome">Paginação</p>
+        <nav class="paginacao" aria-label="Páginas">
+          <a href="#" aria-label="Página anterior"><svg class="icone icone--p" aria-hidden="true"><use href="#i-seta-esquerda"/></svg></a>
+          <a href="#">1</a><a href="#" aria-current="page">2</a><a href="#">3</a><span>…</span><a href="#">12</a>
+          <a href="#" aria-label="Próxima página"><svg class="icone icone--p" aria-hidden="true"><use href="#i-seta-direita"/></svg></a>
+        </nav>
+        <p class="guia-nome">Menu suspenso</p>
+        <details class="menu menu--esquerda">
+          <summary class="botao botao--contorno botao--m">Ações<svg class="icone icone--p" aria-hidden="true"><use href="#i-seta-baixo"/></svg></summary>
+          <div class="menu__lista" role="menu">
+            <button class="menu__item" role="menuitem" type="button"><svg class="icone" aria-hidden="true"><use href="#i-editar"/></svg>Editar</button>
+            <button class="menu__item" role="menuitem" type="button"><svg class="icone" aria-hidden="true"><use href="#i-copiar"/></svg>Duplicar</button>
+            <hr class="menu__separador">
+            <button class="menu__item menu__item--perigo" role="menuitem" type="button"><svg class="icone" aria-hidden="true"><use href="#i-lixeira"/></svg>Excluir</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section id="dados" class="fundo-pessego"><div class="wrap bloco">
+    <h2>Dados</h2>
+    <p class="apoio">Cartões brancos sobre o fundo. O número fica em marrom; o laranja marca o cartão de destaque.</p>
+    <div class="kpis">
+      <article class="kpi kpi--destaque"><span class="kpi__rotulo">Pedidos no canal próprio</span><div class="kpi__linha"><span class="kpi__valor">412</span><svg class="kpi__mini" viewBox="0 0 96 32" preserveAspectRatio="none" role="img" aria-label="Tendência de alta"><path class="area" d="M0 26 L32 20 L64 12 L96 4 L96 32 L0 32Z"/><path class="linha" d="M0 26 L32 20 L64 12 L96 4"/></svg></div><span class="kpi__variacao" data-sinal="positivo">18% contra o mês anterior</span><span class="fonte-dado">Dado ilustrativo</span></article>
+      <article class="kpi"><span class="kpi__rotulo">Ticket médio</span><div class="kpi__linha"><span class="kpi__valor"><small>R$</small>00,00</span></div><span class="kpi__variacao" data-sinal="negativo">4% menor</span><span class="fonte-dado">Dado ilustrativo</span></article>
+      <article class="kpi"><span class="kpi__rotulo">Progresso com meta</span><div class="progresso"><div class="progresso__topo"><span>Verba usada</span><b>72%</b></div><div class="progresso__trilho" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Verba usada"><span class="progresso__barra" style="--valor: 72"></span><span class="progresso__meta" style="--meta: 85"></span></div><p class="campo__ajuda">Meta: 85% até o dia 25</p></div></article>
+    </div>
+    <p class="guia-nome">Status</p>
+    <div class="guia-linha"><span class="status">Neutro</span><span class="status status--marca">Marca</span><span class="status status--positivo">Positivo</span><span class="status status--atencao">Atenção</span><span class="status status--negativo">Negativo</span></div>
+    <p class="guia-nome">Avatar</p>
+    <div class="guia-linha"><span class="avatar avatar--p">RF</span><span class="avatar">RF</span><span class="avatar avatar--g">RF</span></div>
+    <div class="guia-grade" style="margin-top: 28px">
+      <div><p class="guia-nome">Estado vazio</p><div class="vazio guia-cartao"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg><p class="vazio__titulo">Nenhum relatório ainda</p><p class="vazio__texto">O primeiro relatório sai no fechamento do mês.</p><button class="botao botao--contorno botao--m" type="button">Gerar agora</button></div></div>
+      <div><p class="guia-nome">Esqueleto (carregando)</p><div class="guia-cartao" style="display: grid; gap: 12px" aria-busy="true" aria-label="Carregando"><span class="esqueleto esqueleto--titulo"></span><span class="esqueleto"></span><span class="esqueleto" style="width: 70%"></span><span class="esqueleto esqueleto--bloco"></span></div></div>
+    </div>
+
+    <p class="guia-nome">Gráfico interativo</p>
+    <figure class="grafico guia-cartao">
+      <figcaption><p class="grafico__titulo">Pedidos por semana</p><p class="grafico__subtitulo">Novembro contra outubro · dado ilustrativo</p></figcaption>
+      <div class="grafico__legenda">
+        <button type="button" aria-pressed="true" data-alterna-serie="nov">Novembro</button>
+        <button type="button" aria-pressed="true" data-alterna-serie="out" style="--cor: var(--texto-secundario)">Outubro</button>
+      </div>
+      <div class="grafico__area">
+        <svg viewBox="0 0 600 180" preserveAspectRatio="none" role="img" aria-label="Pedidos por semana: novembro sobe de 70 para 130; outubro fica entre 60 e 85. Meta de 100 pedidos por semana." style="height: 180px">
+          <line class="grade" x1="0" y1="179" x2="600" y2="179"/>
+          <line class="grade" x1="0" y1="120" x2="600" y2="120"/>
+          <line class="grade" x1="0" y1="20" x2="600" y2="20"/>
+          <line class="linha-referencia" x1="0" y1="72" x2="600" y2="72"/>
+          <g data-serie="out"><polyline class="linha-contexto" points="0,130 150,118 300,112 450,104 600,98" vector-effect="non-scaling-stroke"/></g>
+          <g data-serie="nov"><path class="area-serie" d="M0 124 L150 104 L300 80 L450 52 L600 24 L600 180 L0 180Z"/><polyline class="linha-serie" points="0,124 150,104 300,80 450,52 600,24" vector-effect="non-scaling-stroke"/></g>
+        </svg>
+        <span class="grafico__meta-rotulo">Meta: 100 por semana</span>
+      </div>
+      <div class="grafico__eixo" aria-hidden="true"><span>Sem. 1</span><span>Sem. 2</span><span>Sem. 3</span><span>Sem. 4</span><span>Sem. 5</span></div>
+    </figure>
+    <p style="margin-top: 20px; font-size: 14px">A tabela completa, com ordenação, seleção, barra de ações e paginação, está no <a href="modelos/app/index.html">modelo de painel</a>.</p>
+  </div></section>
+
+  <section id="retorno" class="wrap bloco">
+    <h2>Retorno ao usuário</h2>
+    <p class="apoio">Sempre com ícone e texto, nunca só a cor.</p>
+    <div style="display: grid; gap: 12px">
+      <div class="alerta" role="status"><svg class="icone" aria-hidden="true"><use href="#i-info"/></svg><p class="alerta__titulo">Informação</p><p class="alerta__texto">O relatório de novembro fica pronto no dia 02/12.</p></div>
+      <div class="alerta alerta--positivo" role="status"><svg class="icone" aria-hidden="true"><use href="#i-sucesso"/></svg><p class="alerta__titulo">Tudo certo</p><p class="alerta__texto">O cardápio foi publicado no canal próprio.</p></div>
+      <div class="alerta alerta--atencao" role="status"><svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg><p class="alerta__titulo">Atenção</p><p class="alerta__texto">O tempo médio de entrega subiu 8 minutos nos últimos 3 dias.</p></div>
+      <div class="alerta alerta--negativo" role="alert"><svg class="icone" aria-hidden="true"><use href="#i-erro"/></svg><p class="alerta__titulo">Erro</p><p class="alerta__texto">Não foi possível ler os pedidos do aplicativo de entrega. Tente de novo em alguns minutos.</p></div>
+    </div>
+    <div class="guia-linha" style="margin-top: 24px">
+      <button class="botao botao--m botao--contorno" type="button" data-aviso="Alterações salvas." data-aviso-tipo="positivo">Mostrar aviso</button>
+      <button class="botao botao--m botao--contorno" type="button" data-abrir="#g-modal">Abrir modal</button>
+      <button class="botao botao--m botao--contorno" type="button" data-abrir="#g-gaveta">Abrir painel lateral</button>
+    </div>
+  </section>
+
+  <section class="fundo-pessego"><div class="wrap bloco">
+    <h2>Etapas, arquivo e data</h2>
+    <p class="apoio">Usados no formulário de diagnóstico do <a href="modelos/site/index.html#diagnostico">modelo de site</a>.</p>
+    <div class="guia-cartao formulario" style="--etapas-fundo: var(--superficie)">
+      <ol class="etapas" aria-label="Etapas do pedido">
+        <li data-estado="feita"><span>Contato</span></li>
+        <li aria-current="step"><span>Restaurante</span></li>
+        <li><span>Conversa</span></li>
+      </ol>
+      <div class="formulario__linha">
+        <div class="campo seletor-data">
+          <label class="campo__rotulo" for="g-data">Período</label>
+          <input class="entrada" id="g-data" readonly placeholder="dd/mm/aaaa – dd/mm/aaaa" aria-haspopup="dialog">
+          <svg class="icone" aria-hidden="true"><use href="#i-calendario"/></svg>
+          <div class="calendario" data-calendario data-intervalo data-alvo="#g-data" data-hoje="2026-11-28" role="dialog" aria-label="Escolher período" hidden></div>
+        </div>
+        <div>
+          <label class="upload"><input type="file" id="g-arquivo" multiple><svg class="icone" aria-hidden="true"><use href="#i-upload"/></svg><span class="upload__titulo">Fotos do cardápio</span><span class="upload__texto">Arraste arquivos ou <u>escolha no computador</u>.</span></label>
+          <ul class="arquivos" data-lista-de="#g-arquivo"></ul>
+        </div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="icones" class="wrap bloco">
+    <h2>Ícones</h2>
+    <p class="apoio">35 ícones derivados do Lucide (licença ISC), traço 1,5, na cor do texto. Arquivos em marca/icones/.</p>
+    <div class="guia-icones" id="guia-icones"></div>
+  </section>
+
+  <section class="fundo-laranja"><div class="wrap bloco">
+    <h2>No fundo <mark class="tarja">laranja</mark></h2>
+    <p class="apoio">O destaque vira creme, como a tarja, e o texto de apoio fica marrom. Os estados (positivo, atenção, negativo) ficam nos fundos claros.</p>
+    <div class="guia-linha">
+      <button class="botao botao--m" type="button">Principal</button>
+      <button class="botao botao--m botao--contorno" type="button">Contorno</button>
+      <div class="segmentado" role="group" aria-label="Canal"><button type="button" aria-pressed="true">Delivery</button><button type="button" aria-pressed="false">Salão</button></div>
+      <label class="alternador"><input type="checkbox" role="switch" checked>Chave</label>
+      <span class="status status--marca">Marca</span>
+    </div>
+    <div class="campo" style="max-width: 360px; margin-top: 20px"><label class="campo__rotulo" for="g-c">Campo</label><input class="entrada" id="g-c" placeholder="Placeholder"></div>
+  </div></section>
+</main>
+
+<footer><div class="wrap"><img src="marca/principal.svg" width="110" alt="Bunker Food"><span class="meta">Interface · v2.2.0 · 28/11/2026</span></div></footer>
+
+<dialog class="modal" id="g-modal" aria-labelledby="g-modal-t">
+  <div class="modal__corpo">
+    <h2 class="modal__titulo" id="g-modal-t">Excluir o item do cardápio?</h2>
+    <p class="modal__texto">O item sai do cardápio em todos os canais. Esta ação não pode ser desfeita.</p>
+    <div class="modal__acoes"><button class="botao botao--m botao--contorno" type="button" data-fechar>Cancelar</button><button class="botao botao--m botao--perigo" type="button" data-fechar>Excluir</button></div>
+  </div>
+</dialog>
+<dialog class="gaveta" id="g-gaveta" aria-labelledby="g-gaveta-t">
+  <div class="gaveta__topo"><h2 id="g-gaveta-t">Filtros</h2><button class="botao-icone" type="button" aria-label="Fechar" data-fechar><svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg></button></div>
+  <div class="gaveta__corpo formulario">
+    <div class="campo"><label class="campo__rotulo" for="g-g1">Canal</label><select class="entrada" id="g-g1"><option>Todos</option><option>Delivery próprio</option><option>Aplicativo de entrega</option></select></div>
+    <label class="marcacao"><input type="checkbox" checked><span>Só pedidos concluídos</span></label>
+  </div>
+  <div class="gaveta__rodape"><button class="botao botao--m botao--texto" type="button" data-fechar>Limpar</button><button class="botao botao--m" type="button" data-fechar>Aplicar</button></div>
+</dialog>
+
+<script src="js/icones.js"></script>
+<script>
+  document.getElementById('g-ind').indeterminate = true;
+  const nomes = [...document.querySelectorAll('#bunker-icones symbol')].map((s) => s.id.slice(2));
+  document.getElementById('guia-icones').innerHTML = nomes.map((n) => `<figure><svg class="icone" aria-hidden="true"><use href="#i-${n}"/></svg>${n}</figure>`).join('');
+</script>
+<script src="js/interface.js" defer></script>
+</body>
+</html>

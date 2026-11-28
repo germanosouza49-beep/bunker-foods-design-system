@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel do restaurante · Bunker Food</title>
+  <link rel="stylesheet" href="../../food.css">
+</head>
+<body>
+  <!-- Modelo de painel em formato de aplicativo. Dados ILUSTRATIVOS, sem nomes de clientes.
+       Componentes: barra lateral, barra do topo, KPIs, alerta, abas, tabela com ordenação e seleção,
+       status, paginação, progresso, estado vazio, esqueleto, painel lateral com formulário, modal e aviso. -->
+  <div class="app">
+    <nav class="app__lateral fundo-pessego" id="menu-principal" aria-label="Menu principal">
+      <img class="logo" src="../../marca/principal.svg" alt="Bunker Food" width="132">
+      <div class="lateral__grupo">
+        <p class="lateral__rotulo">Acompanhamento</p>
+        <a class="lateral__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-painel"/></svg>Visão geral</a>
+        <a class="lateral__item" href="#" aria-current="page"><svg class="icone" aria-hidden="true"><use href="#i-grafico"/></svg>Campanhas<span class="contador">4</span></a>
+        <a class="lateral__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-usuario"/></svg>Clientes</a>
+        <a class="lateral__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg>Relatórios</a>
+      </div>
+      <div class="lateral__grupo">
+        <p class="lateral__rotulo">Restaurante</p>
+        <a class="lateral__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-dinheiro"/></svg>Investimento</a>
+        <a class="lateral__item" href="#"><svg class="icone" aria-hidden="true"><use href="#i-configuracao"/></svg>Configurações</a>
+      </div>
+      <div class="lateral__rodape">
+        <span class="avatar">NR</span>
+        <span>Nome do restaurante<small>Programa de aceleração</small></span>
+      </div>
+    </nav>
+
+    <div class="app__principal">
+      <header class="app__topo">
+        <button class="botao-icone app__menu" type="button" aria-label="Abrir menu" aria-controls="menu-principal" aria-expanded="false" data-alternar-menu><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+        <div class="app__topo-titulo">
+          <nav class="trilha" aria-label="Você está em"><ol><li><a href="#">Visão geral</a></li><li><span aria-current="page">Campanhas</span></li></ol></nav>
+          <h1>Campanhas de novembro</h1>
+        </div>
+        <label class="busca"><span class="visualmente-oculto">Buscar</span><svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg><input class="entrada" type="search" placeholder="Buscar campanha"></label>
+        <button class="botao-icone" type="button" aria-label="Notificações" data-aviso="Nenhuma notificação nova."><svg class="icone" aria-hidden="true"><use href="#i-sino"/></svg></button>
+        <details class="menu">
+          <summary aria-label="Conta"><span class="avatar">NR</span></summary>
+          <div class="menu__lista" role="menu">
+            <a class="menu__item" role="menuitem" href="#"><svg class="icone" aria-hidden="true"><use href="#i-usuario"/></svg>Meu perfil</a>
+            <a class="menu__item" role="menuitem" href="#"><svg class="icone" aria-hidden="true"><use href="#i-configuracao"/></svg>Configurações</a>
+            <hr class="menu__separador">
+            <a class="menu__item menu__item--perigo" role="menuitem" href="#"><svg class="icone" aria-hidden="true"><use href="#i-sair"/></svg>Sair</a>
+          </div>
+        </details>
+      </header>
+
+      <main class="app__conteudo">
+        <div class="app__cabecalho">
+          <div>
+            <p class="secao" style="margin-bottom: 10px">Delivery próprio · 01–30/11/2026</p>
+            <h2 class="titulo">Pedidos <mark class="tarja">acima da meta.</mark></h2>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+            <div class="segmentado" role="group" aria-label="Período">
+              <button type="button" aria-pressed="false">7 dias</button>
+              <button type="button" aria-pressed="true">30 dias</button>
+              <button type="button" aria-pressed="false">Trimestre</button>
+            </div>
+            <button class="botao botao--contorno" type="button" data-aviso="Exportação iniciada. O arquivo chega por e-mail." data-aviso-tipo="positivo"><svg class="icone" aria-hidden="true"><use href="#i-download"/></svg>Exportar</button>
+            <button class="botao" type="button" data-abrir="#nova-campanha"><svg class="icone" aria-hidden="true"><use href="#i-mais"/></svg>Nova campanha</button>
+          </div>
+        </div>
+
+        <div class="alerta alerta--atencao" role="status">
+          <svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg>
+          <p class="alerta__titulo">O cartão da conta de anúncios vence em 5 dias</p>
+          <p class="alerta__texto">Sem a atualização, as campanhas param no dia 05/12. <a href="#">Atualizar forma de pagamento</a></p>
+          <button class="botao-icone botao-icone--p" type="button" aria-label="Fechar alerta" onclick="this.parentElement.remove()"><svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg></button>
+        </div>
+
+        <section class="kpis" aria-label="Indicadores do mês">
+          <article class="kpi kpi--destaque">
+            <span class="kpi__rotulo">Pedidos no canal próprio</span>
+            <div class="kpi__linha">
+              <span class="kpi__valor">412</span>
+              <svg class="kpi__mini" viewBox="0 0 96 32" preserveAspectRatio="none" role="img" aria-label="Tendência de alta nas quatro semanas"><path class="area" d="M0 26 L32 20 L64 12 L96 4 L96 32 L0 32Z"/><path class="linha" d="M0 26 L32 20 L64 12 L96 4"/></svg>
+            </div>
+            <span class="kpi__variacao" data-sinal="positivo">18% contra outubro</span>
+            <span class="fonte-dado">Dado ilustrativo</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Custo por pedido</span>
+            <div class="kpi__linha">
+              <span class="kpi__valor"><small>R$</small>0,00</span>
+              <svg class="kpi__mini" viewBox="0 0 96 32" preserveAspectRatio="none" role="img" aria-label="Tendência de queda"><path class="area" d="M0 8 L32 10 L64 16 L96 20 L96 32 L0 32Z"/><path class="linha" d="M0 8 L32 10 L64 16 L96 20"/></svg>
+            </div>
+            <span class="kpi__variacao" data-sinal="positivo">9% menor</span>
+            <span class="fonte-dado">Dado ilustrativo</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Clientes que voltaram</span>
+            <div class="kpi__linha"><span class="kpi__valor">31<small>%</small></span></div>
+            <span class="kpi__variacao" data-sinal="negativo">3 pontos abaixo de outubro</span>
+            <span class="fonte-dado">Dado ilustrativo</span>
+          </article>
+          <article class="kpi">
+            <span class="kpi__rotulo">Investimento</span>
+            <div class="progresso" style="margin-top: 4px">
+              <div class="progresso__topo"><span>Verba do mês</span><b>92%</b></div>
+              <div class="progresso__trilho" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100" aria-label="Verba usada"><span class="progresso__barra" style="--valor: 92"></span><span class="progresso__meta" style="--meta: 100"></span></div>
+              <p class="campo__ajuda">Meta do mês: 100% da verba</p>
+            </div>
+            <span class="fonte-dado">Dado ilustrativo</span>
+          </article>
+        </section>
+
+        <section aria-label="Detalhes">
+          <div class="abas" role="tablist" aria-label="Detalhes do restaurante">
+            <button role="tab" id="aba-campanhas" aria-controls="painel-campanhas" aria-selected="true">Campanhas</button>
+            <button role="tab" id="aba-cardapio" aria-controls="painel-cardapio" aria-selected="false">Cardápio</button>
+            <button role="tab" id="aba-clientes" aria-controls="painel-clientes" aria-selected="false">Clientes</button>
+          </div>
+
+          <div role="tabpanel" id="painel-campanhas" aria-labelledby="aba-campanhas" style="padding-top: 20px">
+            <div class="tabela-app">
+              <div class="tabela-app__barra">
+                <label class="busca"><span class="visualmente-oculto">Filtrar campanhas</span><svg class="icone" aria-hidden="true"><use href="#i-filtro"/></svg><input class="entrada entrada--p" type="search" placeholder="Filtrar"></label>
+                <select class="entrada entrada--p" aria-label="Situação" style="width: auto"><option>Todas as situações</option><option>Em escala</option><option>Em teste</option><option>Pausada</option></select>
+                <div class="tabela-app__acoes">
+                  <span data-contador-selecao>0 selecionadas</span>
+                  <button class="botao botao--perigo botao--p" type="button" data-abrir="#confirmar-pausa">Pausar</button>
+                </div>
+              </div>
+              <div class="tabela-app__rolagem">
+                <table class="tabela tabela--app">
+                  <caption class="visualmente-oculto">Campanhas de novembro, dado ilustrativo</caption>
+                  <thead>
+                    <tr>
+                      <th class="col-marca" scope="col"><label class="marcacao"><input type="checkbox" aria-label="Selecionar todas"></label></th>
+                      <th scope="col" aria-sort="none"><button type="button">Campanha</button></th>
+                      <th scope="col">Situação</th>
+                      <th scope="col" class="num" aria-sort="none"><button type="button">Investimento</button></th>
+                      <th scope="col" class="num" aria-sort="descending"><button type="button">Pedidos</button></th>
+                      <th scope="col" class="num" aria-sort="none"><button type="button">Custo por pedido</button></th>
+                      <th scope="col"><span class="visualmente-oculto">Ações</span></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><label class="marcacao"><input type="checkbox" aria-label="Selecionar Clientes que pediram"></label></td><td>Clientes que pediram<span class="secundario">Remarketing · Instagram</span></td><td><span class="status status--positivo">Em escala</span></td><td class="num" data-valor="4810">R$ 4.810</td><td class="num">148</td><td class="num chave" data-valor="32.50">R$ 32,50</td><td><button class="botao-icone botao-icone--p" type="button" aria-label="Mais opções de Clientes que pediram"><svg class="icone" aria-hidden="true"><use href="#i-mais-opcoes"/></svg></button></td></tr>
+                    <tr><td><label class="marcacao"><input type="checkbox" aria-label="Selecionar Combo do almoço"></label></td><td>Combo do almoço<span class="secundario">Instagram e Facebook</span></td><td><span class="status status--marca">Em teste</span></td><td class="num" data-valor="5920">R$ 5.920</td><td class="num">121</td><td class="num" data-valor="48.93">R$ 48,93</td><td><button class="botao-icone botao-icone--p" type="button" aria-label="Mais opções de Combo do almoço"><svg class="icone" aria-hidden="true"><use href="#i-mais-opcoes"/></svg></button></td></tr>
+                    <tr><td><label class="marcacao"><input type="checkbox" aria-label="Selecionar Pesquisa por delivery"></label></td><td>Pesquisa por delivery<span class="secundario">Google</span></td><td><span class="status status--atencao">Custo alto</span></td><td class="num" data-valor="4350">R$ 4.350</td><td class="num">87</td><td class="num" data-valor="50">R$ 50,00</td><td><button class="botao-icone botao-icone--p" type="button" aria-label="Mais opções de Pesquisa por delivery"><svg class="icone" aria-hidden="true"><use href="#i-mais-opcoes"/></svg></button></td></tr>
+                    <tr><td><label class="marcacao"><input type="checkbox" aria-label="Selecionar Bairros vizinhos"></label></td><td>Bairros vizinhos<span class="secundario">Instagram</span></td><td><span class="status">Pausada</span></td><td class="num" data-valor="3320">R$ 3.320</td><td class="num">56</td><td class="num" data-valor="59.29">R$ 59,29</td><td><button class="botao-icone botao-icone--p" type="button" aria-label="Mais opções de Bairros vizinhos"><svg class="icone" aria-hidden="true"><use href="#i-mais-opcoes"/></svg></button></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tabela-app__rodape">
+                <nav class="paginacao" aria-label="Páginas">
+                  <span class="paginacao__resumo">4 de 4 campanhas · dado ilustrativo</span>
+                  <a href="#" aria-label="Página anterior"><svg class="icone icone--p" aria-hidden="true"><use href="#i-seta-esquerda"/></svg></a>
+                  <a href="#" aria-current="page">1</a>
+                  <a href="#" aria-label="Próxima página"><svg class="icone icone--p" aria-hidden="true"><use href="#i-seta-direita"/></svg></a>
+                </nav>
+              </div>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="painel-cardapio" aria-labelledby="aba-cardapio" hidden>
+            <div class="vazio">
+              <svg class="icone" aria-hidden="true"><use href="#i-upload"/></svg>
+              <p class="vazio__titulo">Nenhuma foto do cardápio neste período</p>
+              <p class="vazio__texto">As fotos aparecem aqui assim que a equipe enviar o primeiro lote.</p>
+              <button class="botao botao--contorno" type="button"><svg class="icone" aria-hidden="true"><use href="#i-upload"/></svg>Enviar fotos</button>
+            </div>
+          </div>
+
+          <div role="tabpanel" id="painel-clientes" aria-labelledby="aba-clientes" hidden style="padding-top: 20px">
+            <div style="display: grid; gap: 12px; max-width: 520px" aria-label="Carregando clientes" aria-busy="true">
+              <span class="esqueleto esqueleto--titulo"></span>
+              <span class="esqueleto"></span>
+              <span class="esqueleto" style="width: 80%"></span>
+              <span class="esqueleto esqueleto--bloco"></span>
+            </div>
+          </div>
+        </section>
+
+        <footer style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 24px; border-top: 1px solid var(--linha)">
+          <img src="../../marca/principal.svg" alt="Bunker Food" width="96">
+          <span class="fonte-dado">Atualizado em 30/11/2026 · dados ilustrativos</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <!-- Painel lateral: nova campanha -->
+  <dialog class="gaveta" id="nova-campanha" aria-labelledby="titulo-nova-campanha">
+    <form method="dialog" style="display: contents">
+      <div class="gaveta__topo">
+        <h2 id="titulo-nova-campanha">Nova campanha</h2>
+        <button class="botao-icone" type="button" aria-label="Fechar" data-fechar><svg class="icone" aria-hidden="true"><use href="#i-fechar"/></svg></button>
+      </div>
+      <div class="gaveta__corpo formulario">
+        <div class="campo">
+          <label class="campo__rotulo" for="f-nome">Nome da campanha</label>
+          <input class="entrada" id="f-nome" placeholder="Ex.: Combo de dezembro" aria-describedby="f-nome-ajuda">
+          <p class="campo__ajuda" id="f-nome-ajuda">Aparece só no painel. Use o mês e a oferta.</p>
+        </div>
+        <div class="formulario__linha">
+          <div class="campo">
+            <label class="campo__rotulo" for="f-canal">Canal</label>
+            <select class="entrada" id="f-canal"><option>Instagram e Facebook</option><option>Google</option></select>
+          </div>
+          <div class="campo">
+            <label class="campo__rotulo" for="f-verba">Verba diária</label>
+            <input class="entrada" id="f-verba" inputmode="decimal" value="R$ 0" aria-invalid="true" aria-describedby="f-verba-erro">
+            <p class="campo__erro" id="f-verba-erro">Informe uma verba maior que zero.</p>
+          </div>
+        </div>
+        <div class="campo">
+          <label class="campo__rotulo" for="f-obs">Observações <span class="opcional">(opcional)</span></label>
+          <textarea class="entrada" id="f-obs" placeholder="Prato em destaque, horário, bairros"></textarea>
+        </div>
+        <fieldset class="formulario__grupo">
+          <legend>Objetivo</legend>
+          <label class="marcacao"><input type="radio" name="objetivo" checked><span>Pedidos no delivery próprio</span></label>
+          <label class="marcacao"><input type="radio" name="objetivo"><span>Reservas no salão</span></label>
+        </fieldset>
+        <fieldset class="formulario__grupo">
+          <legend>Opções</legend>
+          <label class="marcacao"><input type="checkbox" checked><span>Excluir quem pediu nos últimos 7 dias</span><span class="marcacao__descricao">Usa a lista de clientes do restaurante.</span></label>
+          <label class="alternador"><input type="checkbox" role="switch" checked>Avisar quando o custo por pedido subir</label>
+        </fieldset>
+      </div>
+      <div class="gaveta__rodape">
+        <button class="botao botao--contorno" type="button" data-fechar>Cancelar</button>
+        <button class="botao" type="submit" data-aviso="Campanha salva como rascunho." data-aviso-tipo="positivo">Salvar rascunho</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal de confirmação -->
+  <dialog class="modal" id="confirmar-pausa" aria-labelledby="titulo-pausa">
+    <div class="modal__corpo">
+      <h2 class="modal__titulo" id="titulo-pausa">Pausar as campanhas selecionadas?</h2>
+      <p class="modal__texto">Os anúncios param de rodar agora. O histórico e os públicos continuam salvos e você pode reativar quando quiser.</p>
+      <div class="modal__acoes">
+        <button class="botao botao--contorno" type="button" data-fechar>Cancelar</button>
+        <button class="botao botao--perigo" type="button" data-fechar data-aviso="Campanhas pausadas." data-aviso-tipo="positivo">Pausar campanhas</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../../js/icones.js"></script>
+  <script src="../../js/interface.js" defer></script>
+</body>
+</html>

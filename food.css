@@ -2,6 +2,9 @@
 @import url("css/fontes.css");
 @import url("css/variaveis.css");
 @import url("css/tipografia.css");
+/* Componentes de interface (painéis e aplicativos). Os blocos de site ficam em css/site.css, à parte. */
+@import url("css/interface-ponte.css");
+@import url("css/interface.css");
 
 :root {
   color-scheme: light;

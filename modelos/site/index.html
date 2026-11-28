@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bunker Food · Modelo de site</title>
+  <link rel="stylesheet" href="../../food.css">
+  <link rel="stylesheet" href="../../css/site.css">
+</head>
+<body class="site">
+  <!-- Modelo de site. Textos de exemplo; números e preços ILUSTRATIVOS; casos anonimizados.
+       Troque o conteúdo e mantenha a ordem dos blocos que fizerem sentido para a página.
+       Ritmo de fundo: creme e pêssego alternam com laranja (hero e chamada final). -->
+  <header class="site-topo" id="topo">
+    <div class="site-topo__dentro">
+      <a class="site-topo__logo" href="#"><img src="../../marca/principal.svg" alt="Bunker Food, página inicial" width="128"></a>
+      <button class="botao-icone site-topo__abrir" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-site" data-alternar-alvo="#topo"><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      <nav class="site-topo__nav" id="nav-site" aria-label="Principal">
+        <a href="#metodo">Método</a>
+        <a href="#casos">Casos</a>
+        <a href="#planos">Planos</a>
+        <a href="#perguntas">Perguntas</a>
+        <a class="botao botao--m" href="#diagnostico">Pedir diagnóstico</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero fundo-laranja" aria-labelledby="hero-titulo">
+      <div class="hero__dentro">
+        <div class="hero__texto">
+          <p class="secao">Aceleração de restaurantes · delivery e salão</p>
+          <h1 class="hero__titulo" id="hero-titulo">Mais pedidos no <mark class="tarja">seu canal.</mark></h1>
+          <p class="hero__apoio">Antes de aumentar o investimento, a gente organiza a operação: cardápio, canais de venda, anúncios para o bairro certo e leitura dos números com a sua equipe.</p>
+          <div class="hero__acoes">
+            <a class="botao botao--g" href="#diagnostico">Pedir diagnóstico</a>
+            <a class="botao botao--g botao--contorno" href="#metodo">Ver o método</a>
+          </div>
+          <p class="hero__prova"><span><b>+100</b>restaurantes atendidos</span><span><b>4</b>etapas de método</span><span>dados ilustrativos</span></p>
+        </div>
+        <figure class="hero__ilustracao">
+          <img src="../../elementos/celular-pedido.png" alt="Celular ilustrado com a notificação de um novo pedido" width="682" height="820">
+          <figcaption class="hero__dado vidro" aria-label="Exemplo de resultado">
+            <span class="hero__dado-rotulo">Pedidos no mês</span>
+            <span class="hero__dado-valor">412</span>
+            <span class="hero__dado-descricao">Dado ilustrativo</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-creme" aria-labelledby="logos-titulo">
+      <div class="logos">
+        <h2 class="secao" id="logos-titulo">Restaurantes que já trabalharam com a Bunker Food</h2>
+        <ul class="logos__lista">
+          <li>Logo do restaurante</li><li>Logo do restaurante</li><li>Logo do restaurante</li><li>Logo do restaurante</li><li>Logo do restaurante</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-pessego" id="metodo" aria-labelledby="metodo-titulo">
+      <div>
+        <div class="site__cabeca">
+          <p class="secao">01 · Método</p>
+          <h2 class="titulo" id="metodo-titulo">Uma etapa por vez, <mark class="tarja">na ordem certa.</mark></h2>
+          <p class="apoio">Anúncio sozinho não enche a cozinha. Cada etapa prepara a próxima e tem um número para acompanhar.</p>
+        </div>
+        <div class="recursos">
+          <article class="recurso"><svg class="icone" aria-hidden="true"><use href="#i-busca"/></svg><h3 class="recurso__titulo">Diagnóstico</h3><p class="recurso__texto">Onde o restaurante perde pedido hoje: cardápio, atendimento, canais e números.</p></article>
+          <article class="recurso"><svg class="icone" aria-hidden="true"><use href="#i-painel"/></svg><h3 class="recurso__titulo">Canal próprio</h3><p class="recurso__texto">Cardápio digital, WhatsApp e retirada organizados antes de investir mais.</p></article>
+          <article class="recurso"><svg class="icone" aria-hidden="true"><use href="#i-grafico"/></svg><h3 class="recurso__titulo">Anúncios no bairro</h3><p class="recurso__texto">Campanhas para o raio de entrega, com testes curtos e verba que acompanha o resultado.</p></article>
+          <article class="recurso"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg><h3 class="recurso__titulo">Leitura do mês</h3><p class="recurso__texto">Relatório com pedidos, ticket e recompra lado a lado, e decisões para o mês seguinte.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-creme" aria-labelledby="numeros-titulo">
+      <div>
+        <div class="site__cabeca"><p class="secao">02 · Números</p><h2 class="titulo" id="numeros-titulo">O que acompanhamos <mark class="tarja">todo mês.</mark></h2></div>
+        <div class="numeros">
+          <article class="indicador"><span class="meta">Pedidos no canal próprio</span><strong class="numero">412</strong><span class="apoio">Dado ilustrativo</span></article>
+          <article class="indicador"><span class="meta">Custo por pedido</span><strong class="numero"><small>R$</small>0,00</strong><span class="apoio">Dado ilustrativo</span></article>
+          <article class="indicador"><span class="meta">Clientes que voltam no mês</span><strong class="numero">31<small>%</small></strong><span class="apoio">Dado ilustrativo</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-pessego" id="casos" aria-labelledby="casos-titulo">
+      <div>
+        <div class="site__cabeca"><p class="secao">03 · Casos</p><h2 class="titulo" id="casos-titulo">Resultados <mark class="tarja">com contexto.</mark></h2><p class="apoio">Casos anonimizados: sem nome, cidade ou logo do restaurante.</p></div>
+        <div class="casos">
+          <a class="caso" href="#"><span class="caso__numero">+38%</span><span class="caso__titulo">Hamburgueria · pedidos no canal próprio</span><span class="caso__texto">Em 4 meses, com cardápio e remarketing reorganizados. Dado ilustrativo.</span></a>
+          <a class="caso" href="#"><span class="caso__numero">−22%</span><span class="caso__titulo">Pizzaria · custo por pedido</span><span class="caso__texto">Raio de entrega e horários de anúncio revistos. Dado ilustrativo.</span></a>
+          <a class="caso" href="#"><span class="caso__numero">2×</span><span class="caso__titulo">Restaurante japonês · clientes que voltam</span><span class="caso__texto">Cupom de segundo pedido no lugar do desconto geral. Dado ilustrativo.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-creme" aria-labelledby="depo-titulo">
+      <div>
+        <div class="site__cabeca"><p class="secao">04 · Depoimentos</p><h2 class="titulo" id="depo-titulo">Quem trabalha <mark class="tarja">com a gente.</mark></h2></div>
+        <div class="depoimentos">
+          <figure class="depoimento"><blockquote>“Pela primeira vez o relatório de anúncios conversou com o caixa do restaurante.”</blockquote><figcaption><span class="avatar avatar--g">SH</span><span>Sócio de hamburgueria<small>Depoimento ilustrativo</small></span></figcaption></figure>
+          <figure class="depoimento"><blockquote>“O diagnóstico mostrou que o problema era o tempo de entrega, não o anúncio. Ajustamos isso primeiro.”</blockquote><figcaption><span class="avatar avatar--g">GP</span><span>Gerente de pizzaria<small>Depoimento ilustrativo</small></span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-pessego" id="planos" aria-labelledby="planos-titulo">
+      <div>
+        <div class="site__cabeca"><p class="secao">05 · Planos</p><h2 class="titulo" id="planos-titulo">Escolha o <mark class="tarja">ponto de partida.</mark></h2></div>
+        <div class="planos">
+          <article class="plano"><div class="plano__topo"><h3 class="plano__nome">Diagnóstico</h3></div><p class="plano__preco">R$ 0.000<small>único</small></p><p class="plano__descricao">Para entender onde o restaurante perde pedido antes de investir.</p><ul class="plano__itens"><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Análise de cardápio, canais e atendimento</li><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Relatório com prioridades</li></ul><a class="botao botao--m botao--contorno" href="#diagnostico">Começar pelo diagnóstico</a></article>
+          <article class="plano plano--destaque"><div class="plano__topo"><h3 class="plano__nome">Aceleração</h3><span class="status status--marca">Mais escolhido</span></div><p class="plano__preco">R$ 0.000<small>/mês</small></p><p class="plano__descricao">Método completo, do diagnóstico à leitura mensal.</p><ul class="plano__itens"><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Anúncios gerenciados para o bairro</li><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Painel de pedidos e resultados</li><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Relatório e reunião mensal</li></ul><a class="botao botao--m" href="#diagnostico">Quero acelerar</a></article>
+          <article class="plano"><div class="plano__topo"><h3 class="plano__nome">Gestão</h3></div><p class="plano__preco">R$ 0.000<small>/mês</small></p><p class="plano__descricao">Para quem já tem o canal próprio e quer acompanhamento dos anúncios.</p><ul class="plano__itens"><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Gestão de campanhas</li><li><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg>Relatório mensal</li></ul><a class="botao botao--m botao--contorno" href="#diagnostico">Falar com a equipe</a></article>
+        </div>
+        <p class="fonte-dado planos__nota">Valores ilustrativos. A proposta sai depois do diagnóstico.</p>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-creme" id="perguntas" aria-labelledby="perg-titulo">
+      <div>
+        <div class="site__cabeca"><p class="secao">06 · Perguntas</p><h2 class="titulo" id="perg-titulo">Perguntas <mark class="tarja">frequentes.</mark></h2></div>
+        <div class="perguntas">
+          <details class="pergunta" open><summary>Em quanto tempo aparecem os primeiros pedidos?</summary><p class="pergunta__resposta">Os primeiros números aparecem nas primeiras semanas de campanha. A leitura que orienta decisão vem no fechamento do primeiro mês.</p></details>
+          <details class="pergunta"><summary>Preciso sair dos aplicativos de entrega?</summary><p class="pergunta__resposta">Não. O canal próprio soma aos aplicativos. A ideia é trazer para ele os clientes que já pedem com frequência.</p></details>
+          <details class="pergunta"><summary>Vocês cuidam também do atendimento no WhatsApp?</summary><p class="pergunta__resposta">A gente ajuda a organizar o roteiro e acompanha os números. O atendimento continua com a sua equipe.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-pessego" id="diagnostico" aria-labelledby="diag-titulo">
+      <div class="diagnostico">
+        <div>
+          <p class="secao">07 · Diagnóstico</p>
+          <h2 class="titulo" id="diag-titulo" style="font-size: clamp(32px, 4vw, 56px); margin-top: 16px">Comece pelo <mark class="tarja">diagnóstico.</mark></h2>
+          <p class="apoio" style="margin-top: 20px; font-size: 17px">Três perguntas sobre o restaurante e uma data para conversar. A resposta chega em até dois dias úteis.</p>
+          <ol class="lista diagnostico__passos">
+            <li>Você conta como vende hoje</li>
+            <li>A equipe analisa cardápio e canais</li>
+            <li>Conversa de 30 minutos com as prioridades</li>
+          </ol>
+        </div>
+        <form class="diagnostico__formulario formulario" onsubmit="event.preventDefault(); window.bunkerAviso({ texto: 'Pedido enviado. A equipe responde em até dois dias úteis.', tipo: 'positivo' })">
+          <ol class="etapas" aria-label="Etapas do pedido">
+            <li data-estado="feita"><span>Contato</span></li>
+            <li aria-current="step"><span>Restaurante</span></li>
+            <li><span>Conversa</span></li>
+          </ol>
+          <div class="formulario__linha">
+            <div class="campo"><label class="campo__rotulo" for="d-nome">Nome</label><input class="entrada" id="d-nome" autocomplete="name" required></div>
+            <div class="campo"><label class="campo__rotulo" for="d-email">E-mail</label><input class="entrada" id="d-email" type="email" autocomplete="email" required></div>
+          </div>
+          <div class="campo"><label class="campo__rotulo" for="d-segmento">Tipo de restaurante</label><select class="entrada" id="d-segmento"><option>Hamburgueria</option><option>Pizzaria</option><option>Japonês</option><option>Restaurante de almoço</option><option>Outro</option></select></div>
+          <div class="campo"><label class="campo__rotulo" for="d-vende">Como você vende hoje?</label><textarea class="entrada" id="d-vende" placeholder="Canais, ticket médio, quem atende"></textarea></div>
+          <div class="campo seletor-data">
+            <label class="campo__rotulo" for="d-data">Melhor data para conversar</label>
+            <input class="entrada" id="d-data" readonly placeholder="dd/mm/aaaa" aria-haspopup="dialog">
+            <svg class="icone" aria-hidden="true"><use href="#i-calendario"/></svg>
+            <div class="calendario" data-calendario data-alvo="#d-data" data-hoje="2026-11-28" role="dialog" aria-label="Escolher data" hidden></div>
+          </div>
+          <div>
+            <label class="upload"><input type="file" id="d-arquivo" multiple><svg class="icone" aria-hidden="true"><use href="#i-upload"/></svg><span class="upload__titulo">Cardápio atual <span class="opcional">(opcional)</span></span><span class="upload__texto">Arraste arquivos ou <u>escolha no computador</u>. PDF ou imagem, até 10 MB.</span></label>
+            <ul class="arquivos" data-lista-de="#d-arquivo"></ul>
+          </div>
+          <label class="marcacao"><input type="checkbox" required><span>Concordo com o uso dos dados para o contato sobre o diagnóstico.</span></label>
+          <div class="formulario__acoes"><button class="botao botao--g" type="submit">Enviar pedido</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="site__faixa fundo-laranja" aria-labelledby="final-titulo">
+      <div class="chamada-final">
+        <div>
+          <p class="secao" style="margin-bottom: 16px">Próximo passo</p>
+          <h2 class="titulo" id="final-titulo">Quantos pedidos cabem na <mark class="tarja">sua cozinha?</mark></h2>
+        </div>
+        <a class="botao botao--g" href="#diagnostico">Pedir diagnóstico</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-rodape fundo-creme">
+    <div class="site-rodape__dentro">
+      <div class="site-rodape__colunas">
+        <div><img src="../../marca/principal.svg" alt="Bunker Food" width="128"><p>Aceleração de restaurantes: canal próprio, anúncios e leitura dos números.</p></div>
+        <div><h2>Bunker Food</h2><ul><li><a href="#metodo">Método</a></li><li><a href="#casos">Casos</a></li><li><a href="#planos">Planos</a></li></ul></div>
+        <div><h2>Contato</h2><ul><li><a href="#diagnostico">Pedir diagnóstico</a></li><li><a href="#">Instagram</a></li></ul></div>
+        <div><h2>Legal</h2><ul><li><a href="#">Privacidade</a></li><li><a href="#">Termos</a></li></ul></div>
+      </div>
+      <div class="site-rodape__base"><span>© 2026 Bunker Food</span><span>Modelo com conteúdo ilustrativo</span></div>
+    </div>
+  </footer>
+
+  <script src="../../js/icones.js"></script>
+  <script src="../../js/interface.js" defer></script>
+</body>
+</html>
