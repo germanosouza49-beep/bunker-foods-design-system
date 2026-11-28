@@ -1,0 +1,48 @@
+/* Bunker Food · KV claro. Ponto de entrada para projetos novos. */
+@import url("css/fontes.css");
+@import url("css/variaveis.css");
+@import url("css/tipografia.css");
+
+:root {
+  color-scheme: light;
+  --fundo: var(--marca-creme);
+  --texto: var(--marca-marrom);
+  --apoio: var(--marca-terra);
+  --tarja: var(--marca-laranja);
+  --titulo: 'Space Grotesk', sans-serif;
+  --corpo: 'Poppins', sans-serif;
+  --meta: 'Archivo', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.55 var(--corpo); color: var(--texto); background: var(--fundo); }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, p, figure { margin: 0; }
+h1, h2, h3, .numero { font-family: var(--titulo); font-weight: 300; line-height: 1; letter-spacing: -.03em; }
+h1 { font-size: clamp(3rem, 8vw, 7.5rem); }
+h2 { font-size: clamp(2.1rem, 5vw, 4.5rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2.5rem); }
+.meta { font: 400 .875rem/1.4 var(--meta); }
+.apoio { color: var(--apoio); }
+.fundo-creme, .fundo-pessego, .fundo-laranja { color: var(--marca-marrom); background: var(--fundo); }
+.fundo-creme { --fundo: var(--marca-creme); --tarja: var(--marca-laranja); --apoio: var(--marca-terra); }
+.fundo-pessego { --fundo: var(--laranja-100); --tarja: var(--marca-laranja); --apoio: var(--marca-terra); }
+.fundo-laranja { --fundo: var(--marca-laranja); --tarja: var(--marca-creme); --apoio: var(--marca-marrom); }
+.tarja { background: var(--tarja); color: var(--marca-marrom); padding-inline: .1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+a { color: inherit; text-underline-offset: .18em; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+.pilula, .botao { display: inline-flex; align-items: center; padding: .5em 1em; border: 1px solid currentColor; border-radius: var(--raio-pilula); color: var(--marca-marrom); font: 400 .9rem/1.4 var(--meta); }
+.botao { font-size: 1rem; text-decoration: none; background: var(--tarja); cursor: pointer; }
+.indicador { border-top: var(--fio) solid var(--marca-marrom); padding-top: 1rem; display: grid; gap: .5rem; }
+.numero { font-size: clamp(3rem, 7vw, 6rem); }
+.lista { padding-inline-start: 2.5rem; list-style: decimal-leading-zero; }
+.lista li { padding: .75rem 0; border-bottom: 1px solid var(--kraft); }
+.lista li::marker { font-family: var(--meta); }
+.vidro { border-radius: 23px; background: rgb(249 245 240 / 82%); color: var(--marca-marrom); border: 1px solid rgb(255 255 255 / 75%); }
+.vidro--proeminente { background: var(--marca-laranja); }
+.sobre-foto { color: var(--marca-branco); }
+.sobre-foto .vidro { color: var(--marca-branco); background: rgb(45 24 16 / 83%); }
+@supports (backdrop-filter: blur(6px)) {
+  .vidro { backdrop-filter: blur(6px); background: rgb(249 245 240 / 66%); }
+  .vidro--proeminente { background: rgb(237 125 45 / 88%); }
+}

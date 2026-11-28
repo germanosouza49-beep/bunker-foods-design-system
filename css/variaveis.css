@@ -1,0 +1,40 @@
+/* Variáveis locais do Figma. As cores social-* registram também o KV anterior. */
+:root {
+  --marca-branco: #FFFFFF;
+  --social-fundo: #1A0E07;
+  --social-fechamento: #F3EDE5;
+  --social-texto: #FFFFFF;
+  --social-tinta: #1A0E07;
+  --social-secundario: #9A8470;
+  --social-meta: #E2D6C8;
+  --social-linha: #3D2418;
+  --social-vazio: #6B5B4F;
+  --margem-carrossel: 100px;
+  --margem-story: 100px;
+  --margem-slide: 120px;
+  --area-segura-story-topo: 220px;
+  --area-segura-story-base: 420px;
+  --espaco-8: 8px;
+  --espaco-16: 16px;
+  --espaco-24: 24px;
+  --espaco-40: 40px;
+  --espaco-64: 64px;
+  --espaco-100: 100px;
+  --fio: 2px;
+  --raio-pilula: 999px;
+  --marca-laranja: #ED7D2D;
+  --marca-marrom: #2D1810;
+  --marca-cafe: #1A0E07;
+  --marca-creme: #F9F5F0;
+  --marca-terra: #6B5B4F;
+  --marca-marrom-do-logo: #4D1F13;
+  --marca-laranja-do-logo: #FD7622;
+  --social-laranja: #ED7D2D;
+  --laranja-100: #FFE8D2;
+  --laranja-200: #F4A565;
+  --laranja-500: #ED7D2D;
+  --laranja-700: #C9621B;
+  --laranja-800: #8B4310;
+  --laranja-900: #3D2418;
+  --kraft: #C9B59E; /* Guia de produção, elementos ilustrados */
+}

@@ -1,35 +1,28 @@
 #!/usr/bin/env bash
-# ============================================================
-# Bunker Foods · Design System · sync.sh
-# Copia tokens.css + components.css pra dentro do projeto atual
-# ============================================================
+# Instala uma versão do design system em um projeto estático.
+set -euo pipefail
 
-set -e
+ref=${1:-v2.0.0}
+dest=${2:-.}
+script_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+repo=https://github.com/germanosouza49-beep/bunker-foods-design-system.git
+if [[ -e "$script_dir/.git" ]]; then
+  repo=$(git -C "$script_dir" remote get-url origin)
+fi
 
-REPO="https://github.com/germanosouza49-beep/bunker-foods-design-system.git"
-REF="${1:-v1.0.0}"  # Tag ou branch, default main. Ex: ./sync.sh v1.0.0
-DEST="${2:-.}"     # Destino, default dir atual
-
-TMP=$(mktemp -d)
-trap "rm -rf $TMP" EXIT
-
-echo "→ Clonando Bunker Foods Design System (ref: $REF)..."
-git clone --quiet --depth 1 --branch "$REF" "$REPO" "$TMP" 2>/dev/null || {
-  echo "✗ Falha ao clonar. Verifica se a ref '$REF' existe."
-  exit 1
-}
-
-echo "→ Copiando tokens.css + components.css pra $DEST/"
-mkdir -p "$DEST"
-cp "$TMP/tokens.css" "$DEST/tokens.css"
-cp "$TMP/components.css" "$DEST/components.css"
-
-VERSION=$(cd "$TMP" && git describe --tags --always 2>/dev/null || echo "$REF")
-echo "✓ Bunker Foods Design System $VERSION instalado."
-echo ""
-echo "Próximo passo: adiciona no <head> do index.html:"
-echo ""
-echo '  <link rel="stylesheet" href="/tokens.css">'
-echo '  <link rel="stylesheet" href="/components.css">'
-echo ""
-echo "E as fontes obrigatórias (Bricolage Grotesque + DM Sans + JetBrains Mono)."
+temp_dir=$(mktemp -d)
+trap 'rm -rf -- "$temp_dir"' EXIT
+git clone --quiet --depth 1 --branch "$ref" "$repo" "$temp_dir"
+mkdir -p "$dest"
+# Conserva os dois pontos de entrada usados pelas landings de abril.
+cp "$temp_dir/tokens.css" "$temp_dir/components.css" "$dest/"
+if [[ -f "$temp_dir/food.css" ]]; then
+  cp "$temp_dir/food.css" "$dest/"
+  for dir in css fontes marca elementos; do
+    mkdir -p "$dest/$dir"
+    cp -R "$temp_dir/$dir/." "$dest/$dir/"
+  done
+  echo "Bunker Food $ref instalado. Importe food.css."
+else
+  echo "Bunker Foods $ref instalado. Importe tokens.css e components.css."
+fi
